@@ -1,7 +1,6 @@
 package com.lake.william.landbaycodingchallange.data.mortgages;
 
 import com.lake.william.landbaycodingchallange.CommandLineOptions;
-import com.lake.william.landbaycodingchallange.data.products.ProductServiceImpl;
 import com.opencsv.bean.CsvToBeanBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,7 +15,7 @@ import java.util.List;
 @Component
 public class MortgagesToBeFundedServiceImpl implements MortgagesToBeFundedService {
 
-    private static final Logger log = LoggerFactory.getLogger(ProductServiceImpl.class);
+    private static final Logger log = LoggerFactory.getLogger(MortgagesToBeFundedServiceImpl.class);
 
     @Autowired
     private CommandLineOptions commandLineOptions;
@@ -38,9 +37,11 @@ public class MortgagesToBeFundedServiceImpl implements MortgagesToBeFundedServic
         log.info("Loading MortgagesToBeFunded from [{}]", pathToMortgagesToBeFunded);
 
         try (InputStreamReader reader = new FileReader(pathToMortgagesToBeFunded)) {
-            mortgagesToBeFunded = new CsvToBeanBuilder<Mortgage>(reader)
+
+            mortgagesToBeFunded = new CsvToBeanBuilder<Mortgage>(new CommaSafeCSVReader(reader))
                     .withType(Mortgage.class)
-                    .build().parse();
+                    .build()
+                    .parse();
 
         } catch (IOException e) {
             throw new RuntimeException(e);
