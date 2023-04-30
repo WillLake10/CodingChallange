@@ -1,5 +1,6 @@
 package com.lake.william.landbaycodingchallange;
 
+import com.lake.william.landbaycodingchallange.data.mortgages.MortgagesToBeFundedService;
 import com.lake.william.landbaycodingchallange.data.products.ProductService;
 import org.kohsuke.args4j.CmdLineException;
 import org.slf4j.Logger;
@@ -16,6 +17,9 @@ public class LandbayCodingChallengeApplication implements CommandLineRunner {
     private ProductService productsService;
 
     @Autowired
+    private MortgagesToBeFundedService mortgagesToBeFundedService;
+
+    @Autowired
     private CommandLineOptions commandLineOptions;
 
     private static final Logger log = LoggerFactory.getLogger(LandbayCodingChallengeApplication.class);
@@ -28,5 +32,6 @@ public class LandbayCodingChallengeApplication implements CommandLineRunner {
     public void run(String... args) throws CmdLineException {
         commandLineOptions.setArgs(args);
         log.info(productsService.getAllProducts().toString());
+        log.info(mortgagesToBeFundedService.getAllMortgage().toString());
     }
 }
