@@ -1,4 +1,4 @@
-package com.lake.william.landbaycodingchallange.data.mortgages;
+package com.lake.william.landbaycodingchallange.data.utils;
 
 import com.opencsv.CSVReader;
 

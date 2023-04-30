@@ -28,6 +28,7 @@ public class MortgagesToBeFundedServiceTest {
 
     @InjectMocks
     MortgagesToBeFundedServiceImpl mortgagesToBeFundedService;
+
     private List<Mortgage> mortgages;
 
     /**
@@ -35,7 +36,8 @@ public class MortgagesToBeFundedServiceTest {
      */
     @BeforeEach
     void setUp(){
-        when(commandLineOptions.getPathToMortgagesToBeFunded()).thenReturn("src/main/resources/mortgages_to_be_funded.csv");
+        when(commandLineOptions.getPathToMortgagesToBeFunded())
+                .thenReturn("src/main/resources/mortgages_to_be_funded.csv");
         mortgages = mortgagesToBeFundedService.getAllMortgage();
     }
 

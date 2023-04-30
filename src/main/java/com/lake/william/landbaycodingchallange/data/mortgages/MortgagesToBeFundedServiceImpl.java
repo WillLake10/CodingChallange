@@ -1,6 +1,7 @@
 package com.lake.william.landbaycodingchallange.data.mortgages;
 
 import com.lake.william.landbaycodingchallange.CommandLineOptions;
+import com.lake.william.landbaycodingchallange.data.utils.CommaSafeCSVReader;
 import com.opencsv.bean.CsvToBeanBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
