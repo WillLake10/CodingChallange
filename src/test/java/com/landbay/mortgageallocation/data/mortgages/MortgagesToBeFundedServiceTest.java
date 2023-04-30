@@ -38,6 +38,7 @@ public class MortgagesToBeFundedServiceTest {
     void setUp(){
         when(commandLineOptions.getPathToMortgagesToBeFunded())
                 .thenReturn("src/main/resources/mortgages_to_be_funded.csv");
+        mortgagesToBeFundedService.init();
         mortgages = mortgagesToBeFundedService.getAllMortgage();
     }
 

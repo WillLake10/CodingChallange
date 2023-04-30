@@ -3,6 +3,7 @@ package com.landbay.mortgageallocation.data.mortgages;
 import com.landbay.mortgageallocation.CommandLineOptions;
 import com.landbay.mortgageallocation.data.utils.CommaSafeCSVReader;
 import com.opencsv.bean.CsvToBeanBuilder;
+import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,16 +25,11 @@ public class MortgagesToBeFundedServiceImpl implements MortgagesToBeFundedServic
 
     @Override
     public List<Mortgage> getAllMortgage() {
-        load();
         return mortgagesToBeFunded;
     }
 
-
-    private void load() {
-        if (mortgagesToBeFunded != null) {
-            return;
-        }
-
+    @PostConstruct
+    protected void init() {
         String pathToMortgagesToBeFunded = commandLineOptions.getPathToMortgagesToBeFunded();
         log.info("Loading MortgagesToBeFunded from [{}]", pathToMortgagesToBeFunded);
 

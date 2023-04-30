@@ -15,6 +15,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class MortgageAllocationApplication implements CommandLineRunner {
 
     @Autowired
+    private CommandLineOptions commandLineOptions;
+
+    @Autowired
     private ProductService productsService;
 
     @Autowired
@@ -22,9 +25,6 @@ public class MortgageAllocationApplication implements CommandLineRunner {
 
     @Autowired
     private FundedProductsByFunderService fundedProductsByFunderService;
-
-    @Autowired
-    private CommandLineOptions commandLineOptions;
 
     private static final Logger log = LoggerFactory.getLogger(MortgageAllocationApplication.class);
 

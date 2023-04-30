@@ -2,6 +2,7 @@ package com.landbay.mortgageallocation.data.fundedproducts;
 
 import com.landbay.mortgageallocation.CommandLineOptions;
 import com.opencsv.bean.CsvToBeanBuilder;
+import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,15 +25,11 @@ public class FundedProductsByFunderServiceImpl implements FundedProductsByFunder
 
     @Override
     public List<FundedProductsByFunder> getAlFundedProductsByFunder() {
-        load();
         return fundedProductsByFunders;
     }
 
-    private void load() {
-        if (fundedProductsByFunders != null) {
-            return;
-        }
-
+    @PostConstruct
+    protected void init() {
         String pathToFundedProductByFunder = commandLineOptions.getPathToFundedProductByFunder();
         log.info("Loading FundedProductsByFunder from [{}]", pathToFundedProductByFunder);
 

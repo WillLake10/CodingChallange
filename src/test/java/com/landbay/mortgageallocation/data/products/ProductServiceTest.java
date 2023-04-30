@@ -37,6 +37,7 @@ public class ProductServiceTest {
     @BeforeEach
     void setUp() {
         when(commandLineOptions.getPathToProducts()).thenReturn("src/main/resources/products.csv");
+        productService.init();
         products = productService.getAllProducts();
     }
 

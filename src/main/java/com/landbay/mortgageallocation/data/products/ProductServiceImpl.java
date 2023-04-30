@@ -2,6 +2,7 @@ package com.landbay.mortgageallocation.data.products;
 
 import com.landbay.mortgageallocation.CommandLineOptions;
 import com.opencsv.bean.CsvToBeanBuilder;
+import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,15 +29,11 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<Product> getAllProducts() {
-        load();
         return products;
     }
 
-    private void load() {
-        if (products != null) {
-            return;
-        }
-
+    @PostConstruct
+    protected void init() {
         String pathToProducts = commandLineOptions.getPathToProducts();
         log.info("Loading Products from [{}]", pathToProducts);
 

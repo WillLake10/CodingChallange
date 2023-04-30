@@ -38,6 +38,7 @@ public class FundedProductsByFunderServiceTest {
     void setUp(){
         when(commandLineOptions.getPathToFundedProductByFunder())
                 .thenReturn("src/main/resources/funded_products_by_funder.csv");
+        fundedProductsByFunderService.init();
         fundedProductsByFunders = fundedProductsByFunderService.getAlFundedProductsByFunder();
     }
 
