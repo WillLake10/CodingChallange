@@ -17,8 +17,8 @@ import static org.mockito.Mockito.when;
  * The ProductServiceTest class runs the following tests
  *
  * @author Will Lake
- * @test Data can be loaded into the list from a csv
- * @test The correct data is loaded from the csv
+ * @test Product data can be loaded into the list from a csv
+ * @test The correct product data is loaded from the csv
  */
 @ExtendWith(MockitoExtension.class)
 public class ProductServiceTest {
@@ -31,6 +31,9 @@ public class ProductServiceTest {
 
     private List<Product> products;
 
+    /**
+     * Code run before each test to mock a response when requesting the arguments and populate the products list
+     */
     @BeforeEach
     void setUp() {
         when(commandLineOptions.getPathToProducts()).thenReturn("src/main/resources/products.csv");
@@ -50,7 +53,7 @@ public class ProductServiceTest {
     }
 
     /**
-     * Test to chack that the product added contains the correct data
+     * Test to check that the product added contains the correct data
      */
     @Test
     public void canLoadCorrectDataFromProductsCsv() {

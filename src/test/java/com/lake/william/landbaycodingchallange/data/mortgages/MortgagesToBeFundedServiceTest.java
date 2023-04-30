@@ -13,6 +13,13 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
+/**
+ * The MortgagesToBeFundedServiceTest class runs the following tests
+ *
+ * @author Will Lake
+ * @test Mortgage data can be loaded into the list from a csv
+ * @test The correct mortgage data is loaded from the csv
+ */
 @ExtendWith(MockitoExtension.class)
 public class MortgagesToBeFundedServiceTest {
 
@@ -23,12 +30,19 @@ public class MortgagesToBeFundedServiceTest {
     MortgagesToBeFundedServiceImpl mortgagesToBeFundedService;
     private List<Mortgage> mortgages;
 
+    /**
+     * Code run before each test to mock a response when requesting the arguments and populate the mortgages list
+     */
     @BeforeEach
     void setUp(){
         when(commandLineOptions.getPathToMortgagesToBeFunded()).thenReturn("src/main/resources/mortgages_to_be_funded.csv");
         mortgages = mortgagesToBeFundedService.getAllMortgage();
     }
 
+    /**
+     * Test to check that data has been laded from the csv, no data has been duplicated and that the correct number of
+     * products have been loaded
+     */
     @Test
     public void canLoadMortgagesCsv(){
         assertThat(mortgages)
@@ -37,6 +51,9 @@ public class MortgagesToBeFundedServiceTest {
                 .hasSize(13);
     }
 
+    /**
+     * Test to check that the product added contains the correct data
+     */
     @Test
     public void canLoadCorrectDataFromProductsCsv() {
         assertThat(mortgages).contains(new Mortgage("Asterix", "P1", 42000));
