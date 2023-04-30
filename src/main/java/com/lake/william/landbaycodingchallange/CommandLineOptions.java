@@ -20,6 +20,18 @@ public class CommandLineOptions {
     @Option(name = "-fp", usage = "Path to 'funded_product_by_funder.csv'")
     public String pathToFundedProductByFunder;
 
+    public String getPathToProducts() {
+        return pathToProducts;
+    }
+
+    public String getPathToMortgagesToBeFunded() {
+        return pathToMortgagesToBeFunded;
+    }
+
+    public String getPathToFundedProductByFunder() {
+        return pathToFundedProductByFunder;
+    }
+
     @Override
     public String toString() {
         return "CommandLineOptions{" +
