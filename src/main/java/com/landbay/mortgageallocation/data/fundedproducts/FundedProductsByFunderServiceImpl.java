@@ -1,6 +1,6 @@
-package com.lake.william.landbaycodingchallange.data.fundedproducts;
+package com.landbay.mortgageallocation.data.fundedproducts;
 
-import com.lake.william.landbaycodingchallange.CommandLineOptions;
+import com.landbay.mortgageallocation.CommandLineOptions;
 import com.opencsv.bean.CsvToBeanBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

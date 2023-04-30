@@ -1,4 +1,4 @@
-package com.lake.william.landbaycodingchallange.data.fundedproducts;
+package com.landbay.mortgageallocation.data.fundedproducts;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.lake.william.landbaycodingchallange.data.mortgages;
+package com.landbay.mortgageallocation.data.mortgages;
 
 import com.opencsv.bean.CsvBindByName;
 

@@ -1,6 +1,7 @@
-package com.lake.william.landbaycodingchallange.data.products;
+package com.landbay.mortgageallocation.data.products;
 
-import com.lake.william.landbaycodingchallange.CommandLineOptions;
+import com.landbay.mortgageallocation.CommandLineOptions;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -10,7 +11,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
 /**
@@ -46,7 +46,7 @@ public class ProductServiceTest {
      */
     @Test
     public void canLoadProductsCsv() {
-        assertThat(products)
+        Assertions.assertThat(products)
                 .isNotEmpty()
                 .doesNotHaveDuplicates()
                 .hasSize(6);
@@ -57,6 +57,6 @@ public class ProductServiceTest {
      */
     @Test
     public void canLoadCorrectDataFromProductsCsv() {
-        assertThat(products).contains(new Product("P1","2.50%","Fixed rate 5 years"));
+        Assertions.assertThat(products).contains(new Product("P1","2.50%","Fixed rate 5 years"));
     }
 }

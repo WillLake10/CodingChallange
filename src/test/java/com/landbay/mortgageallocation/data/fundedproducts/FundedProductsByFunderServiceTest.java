@@ -1,6 +1,6 @@
-package com.lake.william.landbaycodingchallange.data.fundedproducts;
+package com.landbay.mortgageallocation.data.fundedproducts;
 
-import com.lake.william.landbaycodingchallange.CommandLineOptions;
+import com.landbay.mortgageallocation.CommandLineOptions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

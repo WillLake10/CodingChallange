@@ -1,4 +1,4 @@
-package com.lake.william.landbaycodingchallange.data.products;
+package com.landbay.mortgageallocation.data.products;
 
 import com.opencsv.bean.CsvBindByName;
 
