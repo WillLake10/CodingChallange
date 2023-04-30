@@ -9,7 +9,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
-import java.util.Objects;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
@@ -55,11 +54,6 @@ public class ProductServiceTest {
      */
     @Test
     public void canLoadCorrectDataFromProductsCsv() {
-        Product product = products.stream()
-                .filter(p -> Objects.equals(p.getProductId(), "P1"))
-                .findAny().orElse(new Product());
-        assertThat(product.getRate()).isEqualTo("2.50%");
-        assertThat(product.getName()).isEqualTo("Fixed rate 5 years");
+        assertThat(products).contains(new Product("P1","2.50%","Fixed rate 5 years"));
     }
-
 }
