@@ -28,6 +28,25 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<Product> getAllProducts() {
+        load();
         return products;
+    }
+
+    private void load() {
+        if (products != null) {
+            return;
+        }
+
+        String pathToProducts = commandLineOptions.getPathToProducts();
+        log.info("Loading Products from [{}]", pathToProducts);
+
+        try (InputStreamReader reader = new FileReader(pathToProducts)) {
+            products = new CsvToBeanBuilder<Product>(reader)
+                    .withType(Product.class)
+                    .build().parse();
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
