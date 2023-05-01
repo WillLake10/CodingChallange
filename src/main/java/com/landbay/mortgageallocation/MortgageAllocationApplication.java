@@ -1,9 +1,6 @@
 package com.landbay.mortgageallocation;
 
 import com.landbay.mortgageallocation.calc.AllocationService;
-import com.landbay.mortgageallocation.data.fundedproducts.FundedProductsByFunderService;
-import com.landbay.mortgageallocation.data.mortgages.MortgagesToBeFundedService;
-import com.landbay.mortgageallocation.data.products.ProductService;
 import org.kohsuke.args4j.CmdLineException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
