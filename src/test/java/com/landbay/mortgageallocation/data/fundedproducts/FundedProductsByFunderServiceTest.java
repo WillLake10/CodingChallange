@@ -35,11 +35,10 @@ public class FundedProductsByFunderServiceTest {
      * Code run before each test to mock a response when requesting the arguments and populate the mortgages list
      */
     @BeforeEach
-    void setUp(){
+    public void setUp() {
         when(commandLineOptions.getPathToFundedProductByFunder())
                 .thenReturn("src/main/resources/funded_products_by_funder.csv");
         fundedProductsByFunderService.init();
-        fundedProductsByFunders = fundedProductsByFunderService.getAlFundedProductsByFunder();
     }
 
     /**
@@ -47,7 +46,8 @@ public class FundedProductsByFunderServiceTest {
      * products have been loaded
      */
     @Test
-    public void canLoadMortgagesCsv(){
+    public void canLoadMortgagesCsv() {
+        List<FundedProductsByFunder> fundedProductsByFunders = fundedProductsByFunderService.getAlFundedProductsByFunder();
         assertThat(fundedProductsByFunders)
                 .isNotEmpty()
                 .doesNotHaveDuplicates()
@@ -59,7 +59,28 @@ public class FundedProductsByFunderServiceTest {
      */
     @Test
     public void canLoadCorrectDataFromProductsCsv() {
+        List<FundedProductsByFunder> fundedProductsByFunders = fundedProductsByFunderService.getAlFundedProductsByFunder();
         assertThat(fundedProductsByFunders).contains(new FundedProductsByFunder("Eagle", "P1"));
+    }
+
+    @Test
+    public void canGetFundersForAProductAllFundersFund() {
+        List<FundedProductsByFunder> funders = fundedProductsByFunderService.getFundersForProduct("P1");
+        assertThat(funders).containsOnly(
+                new FundedProductsByFunder("Eagle", "P1"),
+                new FundedProductsByFunder("Vulture", "P1"),
+                new FundedProductsByFunder("Seagull", "P1"),
+                new FundedProductsByFunder("Finch", "P1")
+                );
+    }
+
+    @Test
+    public void canGetFundersForAProductFewFundersFund() {
+        List<FundedProductsByFunder> funders = fundedProductsByFunderService.getFundersForProduct("P5");
+        assertThat(funders).containsOnly(
+                new FundedProductsByFunder("Eagle", "P5"),
+                new FundedProductsByFunder("Finch", "P5")
+                );
     }
 
 }

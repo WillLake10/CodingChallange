@@ -13,6 +13,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 public class MortgagesToBeFundedServiceImpl implements MortgagesToBeFundedService {
@@ -26,6 +27,13 @@ public class MortgagesToBeFundedServiceImpl implements MortgagesToBeFundedServic
     @Override
     public List<Mortgage> getAllMortgage() {
         return mortgagesToBeFunded;
+    }
+
+    @Override
+    public List<Mortgage> getMortgagesForProduct(String product) {
+        return mortgagesToBeFunded.stream()
+                .filter(mortgage -> mortgage.getProduct().equals(product))
+                .collect(Collectors.toList());
     }
 
     @PostConstruct

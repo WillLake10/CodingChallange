@@ -1,5 +1,6 @@
 package com.landbay.mortgageallocation;
 
+import com.landbay.mortgageallocation.calc.AllocationService;
 import com.landbay.mortgageallocation.data.fundedproducts.FundedProductsByFunderService;
 import com.landbay.mortgageallocation.data.mortgages.MortgagesToBeFundedService;
 import com.landbay.mortgageallocation.data.products.ProductService;
@@ -18,13 +19,7 @@ public class MortgageAllocationApplication implements CommandLineRunner {
     private CommandLineOptions commandLineOptions;
 
     @Autowired
-    private ProductService productsService;
-
-    @Autowired
-    private MortgagesToBeFundedService mortgagesToBeFundedService;
-
-    @Autowired
-    private FundedProductsByFunderService fundedProductsByFunderService;
+    private AllocationService allocationService;
 
     private static final Logger log = LoggerFactory.getLogger(MortgageAllocationApplication.class);
 
@@ -34,8 +29,6 @@ public class MortgageAllocationApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws CmdLineException {
-        log.info(productsService.getAllProducts().toString());
-        log.info(mortgagesToBeFundedService.getAllMortgage().toString());
-        log.info(fundedProductsByFunderService.getAlFundedProductsByFunder().toString());
+        log.info(allocationService.calculateAllocations().toString());
     }
 }

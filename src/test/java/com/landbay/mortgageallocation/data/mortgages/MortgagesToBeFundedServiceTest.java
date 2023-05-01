@@ -39,7 +39,6 @@ public class MortgagesToBeFundedServiceTest {
         when(commandLineOptions.getPathToMortgagesToBeFunded())
                 .thenReturn("src/main/resources/mortgages_to_be_funded.csv");
         mortgagesToBeFundedService.init();
-        mortgages = mortgagesToBeFundedService.getAllMortgage();
     }
 
     /**
@@ -48,6 +47,7 @@ public class MortgagesToBeFundedServiceTest {
      */
     @Test
     public void canLoadMortgagesCsv(){
+        mortgages = mortgagesToBeFundedService.getAllMortgage();
         assertThat(mortgages)
                 .isNotEmpty()
                 .doesNotHaveDuplicates()
@@ -59,6 +59,21 @@ public class MortgagesToBeFundedServiceTest {
      */
     @Test
     public void canLoadCorrectDataFromProductsCsv() {
+        mortgages = mortgagesToBeFundedService.getAllMortgage();
         assertThat(mortgages).contains(new Mortgage("Asterix", "P1", 42000));
+    }
+
+    /**
+     * Test to check correct mortgages for a product are provided
+     */
+    @Test
+    public void canGetMortgagesForProduct(){
+        mortgages = mortgagesToBeFundedService.getMortgagesForProduct("P3");
+        assertThat(mortgages).containsOnly(
+                new Mortgage("Obelix", "P3", 50000),
+                new Mortgage("Ielosubmarine", "P3", 50000),
+                new Mortgage("Antivirus", "P3", 17412)
+                );
+
     }
 }

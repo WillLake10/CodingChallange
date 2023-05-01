@@ -2,6 +2,8 @@ package com.landbay.mortgageallocation.data.mortgages;
 
 import com.opencsv.bean.CsvBindByName;
 
+import java.text.NumberFormat;
+import java.util.Locale;
 import java.util.Objects;
 
 public class Mortgage {
@@ -56,7 +58,7 @@ public class Mortgage {
         return "Mortgage{" +
                 "borrower='" + borrower + '\'' +
                 ", product='" + product + '\'' +
-                ", amount='" + amount + '\'' +
+                ", amount='£" + NumberFormat.getNumberInstance(Locale.UK).format(amount) + '\'' +
                 '}';
     }
 }

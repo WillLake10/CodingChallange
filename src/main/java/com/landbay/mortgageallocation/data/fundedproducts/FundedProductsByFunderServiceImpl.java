@@ -12,6 +12,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 public class FundedProductsByFunderServiceImpl implements FundedProductsByFunderService{
@@ -26,6 +27,13 @@ public class FundedProductsByFunderServiceImpl implements FundedProductsByFunder
     @Override
     public List<FundedProductsByFunder> getAlFundedProductsByFunder() {
         return fundedProductsByFunders;
+    }
+
+    @Override
+    public List<FundedProductsByFunder> getFundersForProduct(String productId) {
+        return fundedProductsByFunders.stream()
+                .filter(fundedProductsByFunder -> fundedProductsByFunder.getProduct().equals(productId))
+                .collect(Collectors.toList());
     }
 
     @PostConstruct

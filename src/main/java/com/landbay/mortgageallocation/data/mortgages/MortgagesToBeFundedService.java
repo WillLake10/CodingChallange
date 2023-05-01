@@ -14,4 +14,6 @@ public interface MortgagesToBeFundedService {
      */
     List<Mortgage> getAllMortgage();
 
+    List<Mortgage> getMortgagesForProduct(String product);
+
 }
