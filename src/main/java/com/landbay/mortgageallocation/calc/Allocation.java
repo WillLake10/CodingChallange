@@ -8,6 +8,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class Allocation {
 
@@ -24,10 +25,17 @@ public class Allocation {
                 ? fundersOfMortgage.get(funder)
                 : new HashSet<>();
 
-        mortgagesByFunder.add(mortgage);
+        if (mortgagesByFunder.stream().filter(mortgage1 -> mortgage1.sameMortgageWithoutAllocation(mortgage)).toList().size() != 0) {
+            Mortgage m = mortgagesByFunder.stream().filter(mortgage1 -> mortgage1.sameMortgageWithoutAllocation(mortgage)).toList().get(0);
+            mortgagesByFunder.remove(m);
+            mortgagesByFunder.add(new Mortgage(m.getBorrower(), m.getProduct(), m.getAmount() + mortgage.getAmount()));
+        } else {
+            mortgagesByFunder.add(mortgage);
+        }
 
         fundersOfMortgage.put(funder, mortgagesByFunder);
     }
+
 
     @Override
     public String toString() {
