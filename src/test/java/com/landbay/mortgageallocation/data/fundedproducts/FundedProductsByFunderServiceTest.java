@@ -31,8 +31,6 @@ public class FundedProductsByFunderServiceTest {
     @InjectMocks
     FundedProductsByFunderServiceImpl fundedProductsByFunderService;
 
-    private List<FundedProductsByFunder> fundedProductsByFunders;
-
     /**
      * Code run before each test to mock a response when requesting the arguments and populate the mortgages list
      */

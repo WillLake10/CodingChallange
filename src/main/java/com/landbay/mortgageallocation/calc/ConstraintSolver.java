@@ -17,7 +17,7 @@ public interface ConstraintSolver {
     /**
      * Find a solution to the mortgage allocation problem via a constraint solver when to diffrence between the larges funder and smallest is unknown
      *
-     * @return
+     * @return An AllocationSolution containing data on how to assign the mortgages fairly
      */
     AllocationSolution findSolutionForAnyDif();
 }
