@@ -4,6 +4,11 @@ import com.opencsv.bean.CsvBindByName;
 
 import java.util.Objects;
 
+/**
+ * Represents what products a funder is happy to fund
+ *
+ * @author William Lake
+ */
 public class FundedProductsByFunder {
 
     @CsvBindByName(column = "Funder code name", required = true)

@@ -2,6 +2,7 @@ package com.landbay.mortgageallocation;
 
 import com.landbay.mortgageallocation.calc.AllocationSolution;
 import com.landbay.mortgageallocation.calc.ConstraintSolver;
+import com.landbay.mortgageallocation.calc.ConstraintSolverImpl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,13 +13,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class MortgageAllocationApplication implements CommandLineRunner {
 
-    @Autowired
-    private CommandLineOptions commandLineOptions;
+    private static final Logger log = LoggerFactory.getLogger(MortgageAllocationApplication.class);
 
     @Autowired
     private ConstraintSolver constraintSolver;
-
-    private static final Logger log = LoggerFactory.getLogger(MortgageAllocationApplication.class);
 
     public static void main(String[] args) {
         SpringApplication.run(MortgageAllocationApplication.class, args);

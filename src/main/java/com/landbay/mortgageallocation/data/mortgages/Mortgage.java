@@ -6,6 +6,11 @@ import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.Objects;
 
+/**
+ * Represents a mortgage that has requested funding from Landbay
+ *
+ * @author William Lake
+ */
 public class Mortgage {
 
     @CsvBindByName(column = "Borrower Name", required = true)
@@ -17,12 +22,21 @@ public class Mortgage {
     @CsvBindByName
     private int amount;
 
+    /**
+     * Create a specific mortgage
+     * @param borrower The name of the borrower
+     * @param product The product they wish to borrow with
+     * @param amount The ammount they want to borrow
+     */
     public Mortgage(String borrower, String product, int amount) {
         this.borrower = borrower;
         this.product = product;
         this.amount = amount;
     }
 
+    /**
+     * Create a mortgage without specific values
+     */
     public Mortgage() {
     }
 
@@ -38,9 +52,6 @@ public class Mortgage {
         return amount;
     }
 
-    public boolean sameMortgageWithoutAllocation(Mortgage mortgage){
-        return this.getBorrower().equals(mortgage.getBorrower()) && this.getProduct().equals(mortgage.getProduct());
-    }
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

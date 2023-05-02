@@ -13,6 +13,13 @@ public class AllocationSolution {
 
     List<FunderAllocation> funderAllocations;
 
+    /**
+     * A constructor that converts a provided Choco Solver solution into an AllocationSolution
+     * @param solution A Choco Solver solution
+     * @param allMortgage List of the mortgages that have been assigned funding
+     * @param uniqueFunders List of the individual funders
+     * @param fundingForMortgage A 2d array of how much is funded by which funder
+     */
     public AllocationSolution(Solution solution, List<Mortgage> allMortgage, List<String> uniqueFunders, IntVar[][] fundingForMortgage){
 
         this.funderAllocations = new ArrayList<>();
@@ -27,6 +34,10 @@ public class AllocationSolution {
         }
     }
 
+    public List<FunderAllocation> getFunderAllocations() {
+        return funderAllocations;
+    }
+
     @Override
     public String toString() {
         return "AllocationSolution{" +
@@ -34,20 +45,24 @@ public class AllocationSolution {
                 '}';
     }
 
+    /**
+     * A pretty print version of the toString function to display the AllocationSolution in an easy-to-read format
+     * @return String of the AllocationSolution
+     */
     public String toPPString() {
         StringBuilder sb = new StringBuilder();
         sb.append(System.lineSeparator()).append("Allocation:").append(System.lineSeparator());
         for (FunderAllocation funderAllocation : this.funderAllocations) {
-            int sum = funderAllocation.getMortgages().stream()
+            int sum = funderAllocation.mortgages().stream()
                     .map(MortgageFunded::getAmountFunded)
                     .reduce(0, Integer::sum);
 
-            sb.append(funderAllocation.getFunder()).append("    Total: ")
+            sb.append(funderAllocation.funder()).append("    Total: ")
                     .append(NumberFormat.getNumberInstance(Locale.UK).format(sum))
                     .append(System.lineSeparator());
 
-            for (int j = 0; j < funderAllocation.getMortgages().size(); j++) {
-                MortgageFunded mf = funderAllocation.getMortgages().get(j);
+            for (int j = 0; j < funderAllocation.mortgages().size(); j++) {
+                MortgageFunded mf = funderAllocation.mortgages().get(j);
                 sb.append("  - Borrower: ")
                         .append(mf.getBorrower()).append(", Product: ")
                         .append(mf.getProduct()).append(", Amount Requested: ")
