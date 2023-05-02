@@ -1,9 +1,7 @@
 package com.landbay.mortgageallocation;
 
-import com.landbay.mortgageallocation.calc.AllocationService;
 import com.landbay.mortgageallocation.calc.AllocationSolution;
 import com.landbay.mortgageallocation.calc.ConstraintSolver;
-import org.kohsuke.args4j.CmdLineException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +26,7 @@ public class MortgageAllocationApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        AllocationSolution allocationSolution = constraintSolver.solve();
+        AllocationSolution allocationSolution = constraintSolver.findSolution();
         log.info(allocationSolution.toString());
         log.info(allocationSolution.toPPString());
     }
