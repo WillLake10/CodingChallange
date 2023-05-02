@@ -37,7 +37,7 @@ public class FundedProductsByFunderServiceImpl implements FundedProductsByFunder
     }
 
     @Override
-    public List<String> getUnequeFunders() {
+    public List<String> getUniqueFunders() {
         return fundedProductsByFunders.stream()
                 .map(FundedProductsByFunder::getFunder)
                 .distinct()

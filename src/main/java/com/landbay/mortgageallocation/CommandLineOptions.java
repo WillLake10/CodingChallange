@@ -4,8 +4,6 @@ import jakarta.annotation.PostConstruct;
 import org.kohsuke.args4j.CmdLineException;
 import org.kohsuke.args4j.CmdLineParser;
 import org.kohsuke.args4j.Option;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.stereotype.Component;
@@ -14,7 +12,6 @@ import static org.kohsuke.args4j.OptionHandlerFilter.ALL;
 
 @Component
 public class CommandLineOptions {
-    private static final Logger log = LoggerFactory.getLogger(CommandLineOptions.class);
 
     @Autowired
     ApplicationArguments applicationArguments;
@@ -27,6 +24,7 @@ public class CommandLineOptions {
 
     @Option(name = "-fp", usage = "Path to 'funded_product_by_funder.csv'")
     public String pathToFundedProductByFunder;
+
 
     @PostConstruct
     public void init() throws CmdLineException {

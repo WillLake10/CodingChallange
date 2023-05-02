@@ -21,5 +21,5 @@ public interface FundedProductsByFunderService {
      */
     List<FundedProductsByFunder> getFundersForProduct(String productId);
 
-    List<String> getUnequeFunders();
+    List<String> getUniqueFunders();
 }
