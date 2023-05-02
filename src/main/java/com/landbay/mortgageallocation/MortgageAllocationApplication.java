@@ -9,6 +9,11 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+/**
+ * An application that runs on the command line to allocate mortgages to different funders fairly
+ *
+ * @author Will Lake
+ */
 @SpringBootApplication
 public class MortgageAllocationApplication implements CommandLineRunner {
 

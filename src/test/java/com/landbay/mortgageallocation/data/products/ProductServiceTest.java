@@ -58,6 +58,6 @@ public class ProductServiceTest {
      */
     @Test
     public void canLoadCorrectDataFromProductsCsv() {
-        Assertions.assertThat(products).contains(new Product("P1","2.50%","Fixed rate 5 years"));
+        Assertions.assertThat(products).contains(new Product("P1", "2.50%", "Fixed rate 5 years"));
     }
 }

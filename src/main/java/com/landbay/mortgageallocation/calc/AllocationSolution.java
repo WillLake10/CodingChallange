@@ -6,36 +6,48 @@ import org.chocosolver.solver.variables.IntVar;
 
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Represents a possible solution to the allocation of mortgages from diffrent funders
+ *
+ * @author Will Lake
+ */
 public class AllocationSolution {
 
-    List<FunderAllocation> funderAllocations;
+    private final List<FunderAllocation> funderAllocations;
 
     /**
      * A constructor that converts a provided Choco Solver solution into an AllocationSolution
-     * @param solution A Choco Solver solution
-     * @param allMortgage List of the mortgages that have been assigned funding
-     * @param uniqueFunders List of the individual funders
+     *
+     * @param solution           A Choco Solver solution
+     * @param allMortgage        List of the mortgages that have been assigned funding
+     * @param uniqueFunders      List of the individual funders
      * @param fundingForMortgage A 2d array of how much is funded by which funder
      */
-    public AllocationSolution(Solution solution, List<Mortgage> allMortgage, List<String> uniqueFunders, IntVar[][] fundingForMortgage){
+    public AllocationSolution(Solution solution, List<Mortgage> allMortgage, List<String> uniqueFunders, IntVar[][] fundingForMortgage) {
 
         this.funderAllocations = new ArrayList<>();
         for (int i = 0; i < uniqueFunders.size(); i++) {
-            List<MortgageFunded> mortgageFunded = new ArrayList<>();
+            List<PartialFundingOfMortgage> partialFundingOfMortgage = new ArrayList<>();
             for (int j = 0; j < allMortgage.size(); j++) {
                 if (solution.getIntVal(fundingForMortgage[j][i]) != 0) {
-                    mortgageFunded.add(new MortgageFunded(allMortgage.get(j), fundingForMortgage[j][i].getValue()));
+                    partialFundingOfMortgage.add(new PartialFundingOfMortgage(allMortgage.get(j), fundingForMortgage[j][i].getValue()));
                 }
             }
-            this.funderAllocations.add(new FunderAllocation(mortgageFunded, uniqueFunders.get(i)));
+            this.funderAllocations.add(new FunderAllocation(partialFundingOfMortgage, uniqueFunders.get(i)));
         }
     }
 
+    /**
+     * Get all the funders and what they have been allocated
+     *
+     * @return An immutable list of funder allocations
+     */
     public List<FunderAllocation> getFunderAllocations() {
-        return funderAllocations;
+        return Collections.unmodifiableList(funderAllocations);
     }
 
     @Override
@@ -46,7 +58,8 @@ public class AllocationSolution {
     }
 
     /**
-     * A pretty print version of the toString function to display the AllocationSolution in an easy-to-read format
+     * A pretty print version of the toString method to display the AllocationSolution in an easy-to-read format
+     *
      * @return String of the AllocationSolution
      */
     public String toPPString() {
@@ -54,7 +67,7 @@ public class AllocationSolution {
         sb.append(System.lineSeparator()).append("Allocation:").append(System.lineSeparator());
         for (FunderAllocation funderAllocation : this.funderAllocations) {
             int sum = funderAllocation.mortgages().stream()
-                    .map(MortgageFunded::getAmountFunded)
+                    .map(PartialFundingOfMortgage::amountFunded)
                     .reduce(0, Integer::sum);
 
             sb.append(funderAllocation.funder()).append("    Total: ")
@@ -62,12 +75,12 @@ public class AllocationSolution {
                     .append(System.lineSeparator());
 
             for (int j = 0; j < funderAllocation.mortgages().size(); j++) {
-                MortgageFunded mf = funderAllocation.mortgages().get(j);
+                PartialFundingOfMortgage mf = funderAllocation.mortgages().get(j);
                 sb.append("  - Borrower: ")
-                        .append(mf.getBorrower()).append(", Product: ")
-                        .append(mf.getProduct()).append(", Amount Requested: ")
-                        .append(mf.getAmount()).append(", Amount Provided: ")
-                        .append(mf.getAmountFunded()).append(System.lineSeparator());
+                        .append(mf.mortgage().getBorrower()).append(", Product: ")
+                        .append(mf.mortgage().getProduct()).append(", Amount Requested: ")
+                        .append(mf.mortgage().getAmount()).append(", Amount Provided: ")
+                        .append(mf.amountFunded()).append(System.lineSeparator());
 
             }
         }

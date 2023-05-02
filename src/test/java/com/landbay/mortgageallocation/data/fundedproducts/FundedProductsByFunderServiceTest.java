@@ -19,6 +19,8 @@ import static org.mockito.Mockito.when;
  * @author Will Lake
  * @test Funded products data can be loaded into the list from a csv
  * @test The correct funded products data is loaded from the csv
+ * @test The correct funders are provided for a product that all fund
+ * @test The correct funders are provided for a product that few fund
  */
 @ExtendWith(MockitoExtension.class)
 public class FundedProductsByFunderServiceTest {
@@ -63,6 +65,9 @@ public class FundedProductsByFunderServiceTest {
         assertThat(fundedProductsByFunders).contains(new FundedProductsByFunder("Eagle", "P1"));
     }
 
+    /**
+     * Test to make sure that all the funders for a product are returned
+     */
     @Test
     public void canGetFundersForAProductAllFundersFund() {
         List<FundedProductsByFunder> funders = fundedProductsByFunderService.getFundersForProduct("P1");
@@ -71,16 +76,28 @@ public class FundedProductsByFunderServiceTest {
                 new FundedProductsByFunder("Vulture", "P1"),
                 new FundedProductsByFunder("Seagull", "P1"),
                 new FundedProductsByFunder("Finch", "P1")
-                );
+        );
     }
 
+    /**
+     * Test to make sure that all the funders for a product are returned
+     */
     @Test
     public void canGetFundersForAProductFewFundersFund() {
         List<FundedProductsByFunder> funders = fundedProductsByFunderService.getFundersForProduct("P5");
         assertThat(funders).containsOnly(
                 new FundedProductsByFunder("Eagle", "P5"),
                 new FundedProductsByFunder("Finch", "P5")
-                );
+        );
+    }
+
+    /**
+     * Test to get a list of funders available
+     */
+    @Test
+    public void canGetFundersAvailable() {
+        List<String> funders = fundedProductsByFunderService.getAllFunders();
+        assertThat(funders).containsOnly("Eagle", "Finch", "Vulture", "Seagull");
     }
 
 }

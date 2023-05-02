@@ -10,6 +10,11 @@ import org.springframework.stereotype.Component;
 
 import static org.kohsuke.args4j.OptionHandlerFilter.ALL;
 
+/**
+ * Class to deal with the command line arguments
+ *
+ * @author Will Lake
+ */
 @Component
 public class CommandLineOptions {
 
@@ -24,7 +29,6 @@ public class CommandLineOptions {
 
     @Option(name = "-fp", usage = "Path to 'funded_product_by_funder.csv'")
     public String pathToFundedProductByFunder;
-
 
     @PostConstruct
     public void init() throws CmdLineException {

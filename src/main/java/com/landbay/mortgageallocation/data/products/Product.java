@@ -39,33 +39,6 @@ public class Product {
     public Product() {
     }
 
-    /**
-     * Gets the product's id
-     *
-     * @return A String containing the product's id
-     */
-    public String getProductId() {
-        return productId;
-    }
-
-    /**
-     * Gets the product's rate
-     *
-     * @return A String containing the product's rate
-     */
-    public String getRate() {
-        return rate;
-    }
-
-    /**
-     * Gets the product's name
-     *
-     * @return A String containing the product's name
-     */
-    public String getName() {
-        return name;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

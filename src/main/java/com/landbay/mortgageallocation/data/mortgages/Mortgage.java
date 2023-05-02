@@ -9,7 +9,7 @@ import java.util.Objects;
 /**
  * Represents a mortgage that has requested funding from Landbay
  *
- * @author William Lake
+ * @author Will Lake
  */
 public class Mortgage {
 
@@ -24,9 +24,10 @@ public class Mortgage {
 
     /**
      * Create a specific mortgage
+     *
      * @param borrower The name of the borrower
-     * @param product The product they wish to borrow with
-     * @param amount The ammount they want to borrow
+     * @param product  The product they wish to borrow with
+     * @param amount   The ammount they want to borrow
      */
     public Mortgage(String borrower, String product, int amount) {
         this.borrower = borrower;

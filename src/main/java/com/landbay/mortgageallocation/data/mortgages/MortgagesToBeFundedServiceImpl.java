@@ -15,6 +15,11 @@ import java.io.InputStreamReader;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Implementation of MortgagesToBeFundedService to provided methods usable when dealing with mortgages
+ *
+ * @author Will Lake
+ */
 @Component
 public class MortgagesToBeFundedServiceImpl implements MortgagesToBeFundedService {
 

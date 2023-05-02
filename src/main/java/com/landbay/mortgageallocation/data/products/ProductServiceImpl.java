@@ -15,6 +15,7 @@ import java.util.List;
 
 /**
  * Implementation of ProductService.java
+ *
  * @author Will Lake
  */
 @Component

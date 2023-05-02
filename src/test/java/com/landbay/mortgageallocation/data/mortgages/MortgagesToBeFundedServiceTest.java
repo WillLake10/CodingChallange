@@ -35,7 +35,7 @@ public class MortgagesToBeFundedServiceTest {
      * Code run before each test to mock a response when requesting the arguments and populate the mortgages list
      */
     @BeforeEach
-    void setUp(){
+    void setUp() {
         when(commandLineOptions.getPathToMortgagesToBeFunded())
                 .thenReturn("src/main/resources/mortgages_to_be_funded.csv");
         mortgagesToBeFundedService.init();
@@ -46,7 +46,7 @@ public class MortgagesToBeFundedServiceTest {
      * products have been loaded
      */
     @Test
-    public void canLoadMortgagesCsv(){
+    public void canLoadMortgagesCsv() {
         mortgages = mortgagesToBeFundedService.getAllMortgage();
         assertThat(mortgages)
                 .isNotEmpty()
@@ -67,13 +67,13 @@ public class MortgagesToBeFundedServiceTest {
      * Test to check correct mortgages for a product are provided
      */
     @Test
-    public void canGetMortgagesForProduct(){
+    public void canGetMortgagesForProduct() {
         mortgages = mortgagesToBeFundedService.getMortgagesForProduct("P3");
         assertThat(mortgages).containsOnly(
                 new Mortgage("Obelix", "P3", 50000),
                 new Mortgage("Ielosubmarine", "P3", 50000),
                 new Mortgage("Antivirus", "P3", 17412)
-                );
+        );
 
     }
 }

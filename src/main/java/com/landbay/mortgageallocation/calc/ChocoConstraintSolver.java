@@ -18,12 +18,12 @@ import java.util.Collections;
 /**
  * A constraint solver to provide a solution to the mortgage allocation problem
  *
- * @author William Lake
+ * @author Will Lake
  */
 @Component
-public class ConstraintSolverImpl implements ConstraintSolver {
+public class ChocoConstraintSolver implements ConstraintSolver {
 
-    private static final Logger log = LoggerFactory.getLogger(ConstraintSolverImpl.class);
+    private static final Logger log = LoggerFactory.getLogger(ChocoConstraintSolver.class);
 
     @Autowired
     private MortgagesToBeFundedService mortgagesService;
@@ -31,11 +31,6 @@ public class ConstraintSolverImpl implements ConstraintSolver {
     @Autowired
     private FundedProductsByFunderService funderService;
 
-    /**
-     * A method that runs the constraint solver to provide a solution to the mortgage allocation problem with an unknown difference size
-     *
-     * @return An AllocationSolution containing data on how to assign the mortgages fairly
-     */
     @Override
     public AllocationSolution findSolutionForAnyDif() {
         AllocationSolution allocationSolution;
@@ -48,20 +43,16 @@ public class ConstraintSolverImpl implements ConstraintSolver {
         return null;
     }
 
-    /**
-     * A method that runs the constraint solver to provide a solution to the mortgage allocation problem with a known difference size
-     *
-     * @return An AllocationSolution containing data on how to assign the mortgages fairly
-     */
+    @Override
     public AllocationSolution findSolutionForDifSize(int differenceBetweenHighAndLow) {
         log.info("*************");
         log.info("Finding solution for a difrence of {} between max funder and min funder", differenceBetweenHighAndLow);
         log.info("Mortgages to Allocate: {}", mortgagesService.getAllMortgage());
-        log.info("Funders available: {}", funderService.getUniqueFunders());
+        log.info("Funders available: {}", funderService.getAllFunders());
         Model model = new Model("Mortgage allocation problem");
         int maxMortgage = Collections.max(mortgagesService.getAllMortgage().stream().map(Mortgage::getAmount).toList());
-        IntVar[][] fundingForMortgage = model.intVarMatrix("fundingForMortgage", mortgagesService.getAllMortgage().size(), funderService.getUniqueFunders().size(), 0, maxMortgage);
-        IntVar[] totals = model.intVarArray("totals", funderService.getUniqueFunders().size(), 0, mortgagesService.getAllMortgage().stream().map(Mortgage::getAmount).reduce(0, Integer::sum));
+        IntVar[][] fundingForMortgage = model.intVarMatrix("fundingForMortgage", mortgagesService.getAllMortgage().size(), funderService.getAllFunders().size(), 0, maxMortgage);
+        IntVar[] totals = model.intVarArray("totals", funderService.getAllFunders().size(), 0, mortgagesService.getAllMortgage().stream().mapToInt(Mortgage::getAmount).sum());
 
         addConstraints(model, fundingForMortgage, totals, differenceBetweenHighAndLow);
         log.info("All constraints: {}", model.getCachedConstants());
@@ -92,9 +83,9 @@ public class ConstraintSolverImpl implements ConstraintSolver {
         for (int i = 0; i < mortgagesService.getAllMortgage().size(); i++) {
             log.info("Constraint Added: sum of {} = {}", fundingForMortgage[i], mortgagesService.getAllMortgage().get(i).getAmount());
             model.sum(fundingForMortgage[i], "=", mortgagesService.getAllMortgage().get(i).getAmount()).post();
-            for (int j = 0; j < funderService.getUniqueFunders().size(); j++) {
+            for (int j = 0; j < funderService.getAllFunders().size(); j++) {
                 if (!funderService.getFundersForProduct(mortgagesService.getAllMortgage().get(i).getProduct()).stream()
-                        .map(FundedProductsByFunder::getFunder).toList().contains(funderService.getUniqueFunders().get(j))
+                        .map(FundedProductsByFunder::getFunder).toList().contains(funderService.getAllFunders().get(j))
                 ) {
                     log.info("Constraint Added: {} = {}", fundingForMortgage[i][j], 0);
                     model.arithm(fundingForMortgage[i][j], "=", 0).post();
@@ -104,7 +95,7 @@ public class ConstraintSolverImpl implements ConstraintSolver {
     }
 
     /**
-     * Constraints that calculate the total ammount each funder has funded are added to the provided model
+     * Constraints that calculate the total amount each funder has funded are added to the provided model
      *
      * @param model              A Choco Solver model of a constraint problem
      * @param fundingForMortgage A 2d array of variables for who is providing funds for a mortgage
@@ -112,7 +103,7 @@ public class ConstraintSolverImpl implements ConstraintSolver {
      */
     private void addTotalCalculationConstraint(Model model, IntVar[][] fundingForMortgage, IntVar[] totals) {
         log.info("Adding constraints to get the total funds allocated from funders");
-        for (int j = 0; j < funderService.getUniqueFunders().size(); j++) {
+        for (int j = 0; j < funderService.getAllFunders().size(); j++) {
             IntVar[] temp = model.intVarArray(
                     mortgagesService.getAllMortgage().size(),
                     0,
@@ -142,7 +133,6 @@ public class ConstraintSolverImpl implements ConstraintSolver {
         model.max(max, totals).post();
         model.arithm(dif, "=", max, "-", min).post();
         model.arithm(dif, "=", differenceBetweenHighAndLow).post();
-//        model.setObjective(Model.MINIMIZE, dif);
     }
 
     /**
@@ -160,7 +150,7 @@ public class ConstraintSolverImpl implements ConstraintSolver {
 
         if (solution != null) {
             log.info("Solution Found");
-            return new AllocationSolution(solution, mortgagesService.getAllMortgage(), funderService.getUniqueFunders(), fundingForMortgage);
+            return new AllocationSolution(solution, mortgagesService.getAllMortgage(), funderService.getAllFunders(), fundingForMortgage);
         }
         log.info("No Solution Found");
         return null;
