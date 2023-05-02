@@ -36,6 +36,14 @@ public class FundedProductsByFunderServiceImpl implements FundedProductsByFunder
                 .collect(Collectors.toList());
     }
 
+    @Override
+    public List<String> getUnequeFunders() {
+        return fundedProductsByFunders.stream()
+                .map(FundedProductsByFunder::getFunder)
+                .distinct()
+                .collect(Collectors.toList());
+    }
+
     @PostConstruct
     protected void init() {
         String pathToFundedProductByFunder = commandLineOptions.getPathToFundedProductByFunder();

@@ -38,6 +38,9 @@ public class Mortgage {
         return amount;
     }
 
+    public boolean sameMortgageWithoutAllocation(Mortgage mortgage){
+        return this.getBorrower().equals(mortgage.getBorrower()) && this.getProduct().equals(mortgage.getProduct());
+    }
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

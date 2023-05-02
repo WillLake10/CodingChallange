@@ -1,6 +1,8 @@
 package com.landbay.mortgageallocation;
 
 import com.landbay.mortgageallocation.calc.AllocationService;
+import com.landbay.mortgageallocation.calc.AllocationSolution;
+import com.landbay.mortgageallocation.calc.ConstraintSolver;
 import org.kohsuke.args4j.CmdLineException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,7 +18,7 @@ public class MortgageAllocationApplication implements CommandLineRunner {
     private CommandLineOptions commandLineOptions;
 
     @Autowired
-    private AllocationService allocationService;
+    private ConstraintSolver constraintSolver;
 
     private static final Logger log = LoggerFactory.getLogger(MortgageAllocationApplication.class);
 
@@ -25,7 +27,9 @@ public class MortgageAllocationApplication implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) throws CmdLineException {
-        log.info(allocationService.calculateAllocations().toString());
+    public void run(String... args) {
+        AllocationSolution allocationSolution = constraintSolver.solve();
+        log.info(allocationSolution.toString());
+        log.info(allocationSolution.toPPString());
     }
 }
